@@ -633,7 +633,7 @@ Max 6 erros (most important first), exactly 5 frases, 0–3 lacunas.`;
         <div><h3>Falsos cognatos e erros comuns</h3>${C.falsosCognatos.map(p => `<div class="small"><b>${h(p[0])}</b> — ${h(p[1])}</div>`).join('')}</div></div></details>
       <details class="card"><summary>🤖 Prompts de IA</summary>${Object.entries({ 'Correção de texto': C.prompts.correcao, 'Resolver lacuna': C.prompts.lacuna, 'Análise de benchmark': C.prompts.benchmark, 'Roleplay (modelo)': C.prompts.roleplay }).map(([k, v]) => `<h3>${k}</h3><div class="prompt-box">${h(v)}</div><div class="row"><button class="ghost mini" data-copy="${h(v)}">📋 Copiar</button></div>`).join('')}</details>
       <details class="card"><summary>🛢️ Barril de conteúdos</summary>${C.barril.map(b => `<h3>${h(b.modo)}</h3><p class="small muted">${h(b.desc)}</p>${b.itens.map(resItem).join('')}`).join('')}</details>
-      <details class="card"><summary>☁️ Sincronizar com o OneDrive</summary><div data-cloud></div></details>
+      <details class="card"><summary>☁️ Sincronizar na nuvem (PC ↔ tablet)</summary><div data-cloud></div></details>
       <details class="card" ${aiKey() ? '' : 'open'}><summary>🤖 IA (ligação e correção)</summary><div data-aikey></div></details>
       <details class="card"><summary>⚙️ Voz e velocidade</summary><div class="row"><select id="voice" style="width:auto"></select>${rateSelect()}<button class="ghost mini" data-say="Let me walk you through the solution architecture.">🔊 Testar</button></div>
         <p class="small muted">Dica: no Microsoft Edge aparecem vozes "Natural" (muito melhores). No Chrome, "Google US English".</p></details>`;
@@ -653,106 +653,92 @@ Max 6 erros (most important first), exactly 5 frases, 0–3 lacunas.`;
     };
   }
 
-  // ---------- Nuvem: OneDrive pessoal (Microsoft Graph, pasta exclusiva do app) ----------
-  // O progresso vira o arquivo "progresso.json" em OneDrive/Aplicativos/<nome do app>. Vale o mais recente (S.updated).
-  const OD_CLIENT = ''; // ID do aplicativo (client ID) registrado no Azure: preencha aqui
-  const OD_AUTH = 'https://login.microsoftonline.com/consumers/oauth2/v2.0/';
-  const OD_SCOPE = 'Files.ReadWrite.AppFolder offline_access';
-  const OD_FILE = 'https://graph.microsoft.com/v1.0/me/drive/special/approot:/progresso.json:/content';
-  const OD_TOK = 'ingles-od-token', OD_SYNCED = 'ingles-od-synced';
-  const odRedirect = () => location.origin + location.pathname;
-  const odCan = () => !!OD_CLIENT && (location.protocol === 'https:' || location.hostname === 'localhost');
-  const odTok = () => { try { return JSON.parse(localStorage.getItem(OD_TOK)); } catch { return null; } };
-  const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  let odState = '';
-  function odStatus(t) { odState = t; const el = $('#cloud-st'); if (el) el.textContent = t; const c = $('[data-cloudst]'); if (c) c.textContent = t; }
-
-  async function odLogin() {
-    const verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
-    const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-    const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
-    sessionStorage.setItem('od-pkce', JSON.stringify({ verifier, state }));
-    location.href = OD_AUTH + 'authorize?' + new URLSearchParams({
-      client_id: OD_CLIENT, response_type: 'code', redirect_uri: odRedirect(), scope: OD_SCOPE,
-      code_challenge: challenge, code_challenge_method: 'S256', state, response_mode: 'query'
+  // ---------- Nuvem: gist secreto no GitHub ----------
+  // O progresso vira o arquivo GH_FILE num gist secreto da sua conta. Vale o mais recente (S.updated).
+  // O token (só com permissão "gist") fica neste aparelho e fora do backup.
+  const GH_TOK = 'ingles-gh-token', GH_GIST = 'ingles-gh-gist', GH_SYNCED = 'ingles-gh-synced', GH_FILE = 'ingles-roteiro-progresso.json';
+  const GH_NEW_TOKEN = 'https://github.com/settings/tokens/new?scopes=gist&description=Roteiro%20de%20Ingles%20(sync)';
+  const ghTok = () => localStorage.getItem(GH_TOK) || '';
+  let cloudState = '';
+  function cloudStatus(t) { cloudState = t; const el = $('#cloud-st'); if (el) el.textContent = t; const c = $('[data-cloudst]'); if (c) c.textContent = t; }
+  async function gh(path, method = 'GET', body) {
+    const r = await fetch('https://api.github.com' + path, {
+      method, cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + ghTok(), Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body && JSON.stringify(body)
     });
+    if (r.status === 401) throw new Error('token inválido ou expirado');
+    if (!r.ok) throw new Error('GitHub HTTP ' + r.status);
+    return r.json();
   }
-  async function odTokenReq(params) {
-    const r = await fetch(OD_AUTH + 'token', { method: 'POST', body: new URLSearchParams({ client_id: OD_CLIENT, scope: OD_SCOPE, ...params }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error_description || d.error || 'HTTP ' + r.status);
-    const t = { access: d.access_token, refresh: d.refresh_token, exp: Date.now() + (d.expires_in - 60) * 1000 };
-    localStorage.setItem(OD_TOK, JSON.stringify(t)); return t;
+  async function gistId() { // acha o gist do app (o outro aparelho pode já ter criado)
+    let id = localStorage.getItem(GH_GIST); if (id) return id;
+    for (let page = 1; page <= 5; page++) {
+      const list = await gh(`/gists?per_page=100&page=${page}`);
+      const g = list.find(x => x.files && x.files[GH_FILE]); if (g) { localStorage.setItem(GH_GIST, g.id); return g.id; }
+      if (list.length < 100) break;
+    }
+    return null;
   }
-  async function odCallback() { // volta do login da Microsoft com ?code=
-    const q = new URLSearchParams(location.search); if (!q.has('code') && !q.has('error')) return;
-    const p = JSON.parse(sessionStorage.getItem('od-pkce') || '{}'); sessionStorage.removeItem('od-pkce');
-    history.replaceState(null, '', location.pathname + '#semana-atual');
-    if (q.has('error')) return toast('OneDrive: ' + (q.get('error_description') || q.get('error')));
-    if (q.get('state') !== p.state) return toast('OneDrive: login inválido, tente de novo');
-    try { await odTokenReq({ grant_type: 'authorization_code', code: q.get('code'), redirect_uri: odRedirect(), code_verifier: p.verifier }); toast('☁️ OneDrive conectado'); }
-    catch (err) { toast('OneDrive: ' + err.message); }
+  async function remoteGet() {
+    const id = await gistId(); if (!id) return null;
+    const f = (await gh('/gists/' + id)).files[GH_FILE]; if (!f) return null;
+    return JSON.parse(f.truncated ? await (await fetch(f.raw_url)).text() : f.content);
   }
-  async function odAccess() {
-    const t = odTok(); if (!t) return null;
-    if (Date.now() < t.exp) return t.access;
-    try { return (await odTokenReq({ grant_type: 'refresh_token', refresh_token: t.refresh })).access; }
-    catch { localStorage.removeItem(OD_TOK); odStatus('☁️ reconectar'); return null; } // o refresh de app web vale ~24 h
-  }
-  async function odFetch(method, body) {
-    const a = await odAccess(); if (!a) throw new Error('desconectado');
-    const r = await fetch(OD_FILE, { method, headers: { Authorization: 'Bearer ' + a, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body });
-    if (method === 'GET' && r.status === 404) return null;
-    if (r.status === 401) { const t = odTok(); if (t) { t.exp = 0; localStorage.setItem(OD_TOK, JSON.stringify(t)); } } // força renovar na próxima
-    if (!r.ok) throw new Error('OneDrive HTTP ' + r.status);
-    return method === 'GET' ? r.json() : true;
+  async function remotePut() {
+    const files = { [GH_FILE]: { content: JSON.stringify(S) } }, id = await gistId();
+    if (id) return gh('/gists/' + id, 'PATCH', { files });
+    const g = await gh('/gists', 'POST', { description: 'Roteiro de Inglês — progresso (sync do app)', public: false, files });
+    localStorage.setItem(GH_GIST, g.id);
   }
   let pushT, busy = false;
   function cloudPush() {
-    if (!odTok() || !localStorage.getItem(OD_SYNCED)) return; // só envia depois da 1ª sincronização deste aparelho
+    if (!ghTok() || !localStorage.getItem(GH_SYNCED)) return; // só envia depois da 1ª sincronização deste aparelho
     clearTimeout(pushT);
     pushT = setTimeout(async () => {
-      try { odStatus('☁️ salvando…'); await odFetch('PUT', JSON.stringify(S)); odStatus('☁️ salvo'); }
-      catch (err) { odStatus('☁️ ' + err.message); }
+      try { cloudStatus('☁️ salvando…'); await remotePut(); cloudStatus('☁️ salvo'); }
+      catch (err) { cloudStatus('☁️ ' + err.message); }
     }, 2500);
   }
   async function cloudPull() {
-    if (!odTok() || busy) return; busy = true;
+    if (!ghTok() || busy) return; busy = true;
     try {
-      odStatus('☁️ sincronizando…');
-      const remote = await odFetch('GET'), first = !localStorage.getItem(OD_SYNCED);
+      cloudStatus('☁️ sincronizando…');
+      const remote = await remoteGet(), first = !localStorage.getItem(GH_SYNCED);
       const days = s => Object.keys((s && s.done) || {}).length;
       let useRemote;
       if (!remote) useRemote = false;
       else if (first) // 1ª vez neste aparelho: aparelho vazio puxa da nuvem; se os dois têm progresso, o usuário escolhe
-        useRemote = days(S) === 0 || confirm(`Já existe progresso no OneDrive (${days(remote)} dias concluídos). Neste aparelho há ${days(S)}.\n\nOK = usar o do OneDrive\nCancelar = substituir o do OneDrive pelo deste aparelho`);
+        useRemote = days(S) === 0 || confirm(`Já existe progresso na nuvem (${days(remote)} dias concluídos). Neste aparelho há ${days(S)}.\n\nOK = usar o da nuvem\nCancelar = substituir o da nuvem pelo deste aparelho`);
       else useRemote = (remote.updated || 0) > (S.updated || 0);
       if (useRemote) {
         localStorage.setItem(KEY + '-antes-da-nuvem', JSON.stringify(S)); // cópia de segurança do que estava aqui
         S = Object.assign(structuredClone(DEFAULT), remote); localStorage.setItem(KEY, JSON.stringify(S));
         if (!$('#day-modal').open) route(); else renderProgress();
       }
-      localStorage.setItem(OD_SYNCED, '1');
-      if (!useRemote && (!remote || first || (S.updated || 0) > (remote.updated || 0))) { await odFetch('PUT', JSON.stringify(S)); }
-      odStatus('☁️ sincronizado');
-    } catch (err) { odStatus('☁️ ' + err.message); }
+      localStorage.setItem(GH_SYNCED, '1');
+      if (!useRemote && (!remote || first || (S.updated || 0) > (remote.updated || 0))) await remotePut();
+      cloudStatus('☁️ sincronizado');
+    } catch (err) { cloudStatus('☁️ ' + err.message); }
     busy = false;
   }
   function cloudCard() {
     const d = div('');
     const render = () => {
-      if (!odCan()) {
-        d.innerHTML = `<p class="small">Para sincronizar com o OneDrive, o app precisa estar publicado (endereço https) e com o ID do aplicativo da Microsoft configurado. Veja o passo a passo em <b>10 Método/Instalar no tablet</b> no Obsidian.</p>`;
-        return;
-      }
-      const on = !!odTok();
-      d.innerHTML = `<p class="small">Seu progresso fica no arquivo <code>progresso.json</code>, em OneDrive → Aplicativos. Abra o app em qualquer aparelho, conecte a mesma conta e ele sincroniza sozinho. A chave da OpenAI não vai para a nuvem.</p>
-        <div class="row"><b data-cloudst>${h(odState || (on ? '☁️ conectado' : '☁️ desconectado'))}</b>
-        ${on ? `<button class="mini" data-sync>🔄 Sincronizar agora</button><button class="ghost mini" data-out>Desconectar</button>` : `<button class="mini" data-in>Conectar ao OneDrive</button>`}</div>`;
+      const on = !!ghTok();
+      d.innerHTML = `<p class="small">Seu progresso fica num <b>gist secreto</b> da sua conta do GitHub (não aparece no perfil nem em buscas). Conecte o mesmo token no PC e no tablet: o app sincroniza sozinho ao abrir e ~2 s depois de cada mudança. A chave da OpenAI não vai para a nuvem.</p>
+        ${on ? `<div class="row"><b data-cloudst>${h(cloudState || '☁️ conectado')}</b><button class="mini" data-sync>🔄 Sincronizar agora</button><button class="ghost mini" data-out>Desconectar</button></div>`
+        : `<p class="small">1. <a href="${GH_NEW_TOKEN}" target="_blank" rel="noopener">Criar token no GitHub</a> (já vem só com a permissão <b>gist</b>; em Expiration escolha <b>No expiration</b> ou 1 ano) → <b>Generate token</b> → copie.<br>2. Cole aqui e clique em Conectar.</p>
+          <div class="row"><input type="password" data-tk placeholder="ghp_…" autocomplete="off"><button class="mini" data-in>Conectar</button></div><span class="small muted" data-cloudst>${h(cloudState)}</span>`}`;
       const b = sel => $(sel, d);
-      if (b('[data-in]')) b('[data-in]').onclick = odLogin;
-      if (b('[data-sync]')) b('[data-sync]').onclick = cloudPull;
-      if (b('[data-out]')) b('[data-out]').onclick = () => { localStorage.removeItem(OD_TOK); localStorage.removeItem(OD_SYNCED); odStatus('☁️ desconectado'); render(); };
+      if (b('[data-in]')) b('[data-in]').onclick = async () => {
+        const t = b('[data-tk]').value.trim(); if (!t) return;
+        localStorage.setItem(GH_TOK, t);
+        try { await gh('/gists?per_page=1'); } catch (err) { localStorage.removeItem(GH_TOK); cloudStatus('❌ ' + err.message); return render(); }
+        render(); await cloudPull(); render();
+      };
+      if (b('[data-sync]')) b('[data-sync]').onclick = async () => { await cloudPull(); render(); };
+      if (b('[data-out]')) b('[data-out]').onclick = () => { [GH_TOK, GH_GIST, GH_SYNCED].forEach(k => localStorage.removeItem(k)); cloudStatus('☁️ desconectado'); render(); };
     };
     render(); return d;
   }
@@ -777,9 +763,7 @@ Max 6 erros (most important first), exactly 5 frases, 0–3 lacunas.`;
   window.addEventListener('hashchange', () => { if ($('#day-modal').open) $('#day-modal').close(); else route(); window.scrollTo(0, 0); });
   if (!WEEKS.length) { $('#main').innerHTML = '<p>Nenhuma semana carregada. Verifique a pasta data/.</p>'; return; }
   route();
-  if (odCan()) {
-    odStatus(odTok() ? '☁️' : '☁️ off');
-    odCallback().then(cloudPull);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cloudPull(); });
-  }
+  cloudStatus(ghTok() ? '☁️' : '☁️ off');
+  cloudPull();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') cloudPull(); });
 })();
