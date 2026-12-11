@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro de Inglês · B1 → C1</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2f6fed">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <strong>Roteiro de Inglês</strong>
+    <span class="muted">B1 → C1 · Natural Method + Comprehensible Input</span>
+  </div>
+  <div class="progress-wrap" title="Progresso geral (dias concluídos)">
+    <div class="progress-label"><span id="pg-pct">0%</span> <span class="muted" id="pg-detail"></span></div>
+    <div class="bar"><div id="pg-bar"></div></div>
+  </div>
+  <nav class="topnav">
+    <a href="#semana-atual" id="nav-atual">▶ Hoje</a>
+    <a href="#ferramentas">🧰 Ferramentas</a>
+    <a href="#ferramentas" id="cloud-st" title="Sincronização com o OneDrive"></a>
+    <button id="tts-stop" class="ghost" title="Parar áudio">⏹ Áudio</button>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main id="main"></main>
+</div>
+
+<dialog id="day-modal">
+  <div id="day-body"></div>
+</dialog>
+
+<!-- Dados: para adicionar uma semana, crie data/semana-13.js e adicione a tag aqui -->
+<script src="data/common.js"></script>
+<script src="data/semana-01.js"></script>
+<script src="data/semana-02.js"></script>
+<script src="data/semana-03.js"></script>
+<script src="data/semana-04.js"></script>
+<script src="data/semana-05.js"></script>
+<script src="data/semana-06.js"></script>
+<script src="data/semana-07.js"></script>
+<script src="data/semana-08.js"></script>
+<script src="data/semana-09.js"></script>
+<script src="data/semana-10.js"></script>
+<script src="data/semana-11.js"></script>
+<script src="data/semana-12.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

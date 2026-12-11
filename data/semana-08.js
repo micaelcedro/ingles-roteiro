@@ -1,0 +1,180 @@
+(window.WEEKS = window.WEEKS || []).push({
+  n: 8, fase: "Fase 1 — Fundação",
+  tema: "Bugs, incidentes e post-mortem",
+  objetivo: "Comunicar um problema em produção com calma, explicar a causa raiz e conduzir um post-mortem sem culpar ninguém.",
+  benchmark: true,
+  gramatica: {
+    titulo: "Past Perfect e tempos narrativos",
+    explicacao: [
+      "**Past Perfect** (had + particípio) = algo que aconteceu ANTES de outro momento do passado. É essencial para post-mortems: \"When we noticed the error, the integration had already failed for three hours.\"",
+      "Linha do tempo: o que aconteceu primeiro → had + particípio; o que aconteceu depois → past simple. \"The deployment failed because someone had changed the configuration.\"",
+      "Expressões que pedem past perfect: by the time, already, before, after, because. \"By the time we rolled back, 200 records had been duplicated.\" (passiva no past perfect: had been + particípio).",
+      "Não exagere: se a ordem já está clara (\"First X happened, then Y\"), o past simple basta. Use o past perfect para deixar claro o que veio ANTES."
+    ],
+    exemplos: [
+      "When we noticed the problem, the job had already failed twice.",
+      "The deployment failed because someone had changed the connection reference.",
+      "By the time we rolled back, 300 records had been duplicated.",
+      "We realized that we hadn't tested the migration with real data.",
+      "It turned out that the certificate had expired.",
+      "After we had fixed the root cause, we added a new alert."
+    ],
+    exercicios: [
+      ["When I checked the logs, the flow ___ (already / fail) ten times.", "had already failed"],
+      ["The integration stopped because the password ___ (expire).", "had expired"],
+      ["By the time we noticed, 500 records ___ (be) duplicated.", "had been"],
+      ["We ___ (not / test) that scenario before the release.", "hadn't tested|had not tested"],
+      ["It turned out that someone ___ (delete) the environment variable.", "had deleted"],
+      ["After the team ___ (deploy) the fix, everything worked again.", "had deployed|deployed"]
+    ]
+  },
+  vocab: [
+    ["incident", "incidente", "We had a major incident last night."],
+    ["outage", "queda / indisponibilidade", "The outage lasted two hours."],
+    ["downtime", "tempo fora do ar", "We need to minimize downtime."],
+    ["bug / issue", "bug / problema", "There's an issue with the invoice sync."],
+    ["error message", "mensagem de erro", "Can you send me the full error message?"],
+    ["stack trace", "stack trace / rastreio da pilha", "The stack trace points to the plugin."],
+    ["exception", "exceção", "It throws an exception on update."],
+    ["null reference", "referência nula", "It's a classic null reference error."],
+    ["to crash", "travar / cair", "The app crashed when users opened the form."],
+    ["to break", "quebrar", "The last release broke the integration."],
+    ["to go down", "cair (sistema)", "The portal went down at 9 a.m."],
+    ["regression", "regressão", "It's a regression from the last deployment."],
+    ["root cause analysis (RCA)", "análise de causa raiz", "We'll share the RCA by Friday."],
+    ["post-mortem", "post-mortem / análise pós-incidente", "Let's schedule a post-mortem."],
+    ["blameless", "sem culpados", "We run blameless post-mortems."],
+    ["impact", "impacto", "What was the business impact?"],
+    ["affected users", "usuários afetados", "About 300 users were affected."],
+    ["severity", "severidade", "It's a severity one incident."],
+    ["to escalate", "escalar (para nível superior)", "We escalated it to Microsoft support."],
+    ["on-call", "de plantão", "Who's on-call this weekend?"],
+    ["to roll back", "reverter (deploy)", "We decided to roll back the release."],
+    ["hotfix / patch", "correção urgente / patch", "The hotfix is in production now."],
+    ["to monitor", "monitorar", "We're monitoring the system closely."],
+    ["alert", "alerta", "We didn't get any alert."],
+    ["logs", "logs", "The logs show a timeout."],
+    ["to troubleshoot", "diagnosticar e resolver", "I spent the morning troubleshooting."],
+    ["to debug", "depurar", "I'm debugging the plugin now."],
+    ["steps to reproduce", "passos para reproduzir", "Can you send the steps to reproduce?"],
+    ["intermittent", "intermitente", "It's an intermittent issue, hard to reproduce."],
+    ["temporary / permanent fix", "correção temporária / definitiva", "This is just a temporary fix."],
+    ["lessons learned", "lições aprendidas", "Let's write down the lessons learned."],
+    ["action items", "ações / tarefas resultantes", "We have five action items from the post-mortem."],
+    ["to prevent", "prevenir", "How do we prevent this from happening again?"],
+    ["safeguard", "proteção / salvaguarda", "We added a safeguard to the pipeline."],
+    ["test coverage", "cobertura de testes", "Our test coverage was too low."],
+    ["deployment checklist", "checklist de deploy", "This step wasn't in the deployment checklist."],
+    ["misconfiguration", "configuração errada", "The root cause was a misconfiguration."],
+    ["expired certificate / secret", "certificado / segredo expirado", "The client secret had expired."],
+    ["permission issue", "problema de permissão", "It was a permission issue on the app user."],
+    ["data corruption", "corrupção de dados", "Luckily, there was no data corruption."],
+    ["duplicate records", "registros duplicados", "The retry created duplicate records."],
+    ["backup / restore", "backup / restaurar", "We restored the environment from a backup."],
+    ["to notice", "perceber / notar", "A user noticed the problem first."],
+    ["to realize", "perceber / se dar conta", "We realized the job hadn't run."],
+    ["it turned out that", "acontece que / descobrimos que", "It turned out that the certificate had expired."],
+    ["by the time", "quando (já) / até o momento em que", "By the time we noticed, it was too late."],
+    ["apparently", "aparentemente", "Apparently, the API changed without notice."],
+    ["unfortunately", "infelizmente", "Unfortunately, some emails were sent twice."],
+    ["to take ownership", "assumir a responsabilidade", "I take ownership of this mistake."],
+    ["to apologize for", "pedir desculpas por", "We apologize for the inconvenience."],
+    ["inconvenience", "transtorno", "Sorry for the inconvenience."],
+    ["to keep someone posted", "manter alguém informado", "I'll keep you posted every hour."],
+    ["status page", "página de status", "Check the status page for updates."],
+    ["workaround", "solução de contorno", "Users can use the old form as a workaround."],
+    ["to be up and running", "estar funcionando de novo", "The system is up and running again."],
+    ["back to normal", "de volta ao normal", "Everything is back to normal now."],
+    ["timeline", "linha do tempo", "Here's the timeline of the incident."],
+    ["to detect", "detectar", "It took us two hours to detect the problem."],
+    ["mean time to recovery", "tempo médio de recuperação", "We want to reduce the mean time to recovery."],
+    ["human error", "erro humano", "It was a human error, not a system problem."],
+    ["process gap", "falha no processo", "This was a process gap, not a person's fault."],
+    ["going forward", "daqui para frente", "Going forward, all deployments will need approval."],
+    ["to double-check", "verificar duas vezes", "Please double-check the configuration."],
+    ["sanity check", "verificação rápida", "Let's do a quick sanity check after the deployment."],
+    ["smoke test", "teste rápido pós-deploy", "Run a smoke test in production."],
+    ["side effect", "efeito colateral", "The fix had an unexpected side effect."],
+    ["to slip through", "passar despercebido", "How did this bug slip through testing?"],
+    ["edge case", "caso extremo", "It only happens in a rare edge case."],
+    ["to own up", "admitir (erro)", "He owned up to the mistake right away."],
+    ["What went well / what went wrong", "o que deu certo / errado", "Let's start with what went well."]
+  ],
+  dialogo: {
+    titulo: "Incident post-mortem",
+    contexto: "Post-mortem com o cliente depois de uma integração quebrar em produção.",
+    falas: [
+      ["Grace", "Thanks for joining. Can you walk us through what happened on Tuesday?"],
+      ["You", "Sure. At around 8 a.m., users noticed that new orders weren't reaching the ERP."],
+      ["You", "When we checked the logs, the integration had already failed for about three hours."],
+      ["Grace", "Why didn't we get an alert?"],
+      ["You", "Unfortunately, the alert only covered the Azure Function, not the authentication step."],
+      ["Grace", "And what was the root cause?"],
+      ["You", "It turned out that the client secret had expired on Monday night."],
+      ["You", "By the time we renewed it, around 400 orders had been queued."],
+      ["Grace", "Were any orders lost?"],
+      ["You", "No. The queue kept everything, so we reprocessed them and there was no data loss."],
+      ["You", "I take ownership of the monitoring gap. That's on our side."],
+      ["Grace", "Appreciate that. What are the action items?"],
+      ["You", "Going forward, we'll monitor secret expiry dates and add an alert for authentication failures."],
+      ["You", "I'll keep you posted and share the full RCA by Friday."]
+    ],
+    chave: [2, 6, 7, 10, 12]
+  },
+  leitura: {
+    titulo: "The Friday deploy",
+    texto: [
+      "Every developer has a Friday deploy story. Ours started at 5 p.m., when the team decided to release a \"small\" change to the order form. The tests had passed, the client had approved it, and everyone wanted to start the weekend.",
+      "At 6:30 p.m., the first support ticket arrived. Users couldn't save orders. By the time the on-call developer opened the logs, more than fifty tickets had been created. It turned out that the new form script called a field that had been removed from production a month before, but still existed in the test environment.",
+      "The team rolled back the release in twenty minutes, and the system was back to normal before 8 p.m. Nobody lost data, but nobody forgot that evening either.",
+      "In the post-mortem, nobody blamed the developer. The real problem was a process gap: the test environment wasn't in sync with production. Going forward, the team refreshed test from production every month, and, of course, stopped deploying on Fridays."
+    ],
+    perguntas: [
+      "Tell your own 'Friday deploy' story (or a production incident you remember).",
+      "Why was this a process gap and not a person's fault?",
+      "Do you think teams should never deploy on Fridays? Why?",
+      "What safeguards does your team have against this kind of problem?",
+      "Retell the story using 'had already', 'by the time' and 'it turned out that'."
+    ]
+  },
+  roleplay: {
+    titulo: "Post-mortem de incidente com o gerente de TI do cliente",
+    papel: "Grace, the client's IT manager, who is calm but wants clear answers and is a bit frustrated because the business was impacted",
+    cenario: "Yesterday an integration failed in production for three hours. I must explain the timeline, the impact, the root cause (an expired secret / a misconfiguration), how we fixed it, take ownership of our part, and present the action items to prevent it from happening again.",
+    objetivos: ["Tell the timeline using past perfect at least 4 times", "Explain the root cause without blaming people", "Take ownership and apologize professionally", "Present 3 action items with 'Going forward…'"],
+    chunks: ["When we checked the logs, … had already…", "It turned out that…", "By the time we…, … had been…", "I take ownership of…", "Going forward, we'll…"]
+  },
+  vidaReal: {
+    titulo: "Ligando para o suporte técnico (internet caiu)",
+    papel: "a call center agent from an internet provider in the UK",
+    cenario: "My home internet has been down since this morning and I have important meetings. I call support. The agent asks me to try several steps (restart the router, check the lights), asks for account details and gives me an ETA. I need to insist politely because it's urgent.",
+    objetivos: ["Describe the problem and what you've already tried", "Follow the agent's instructions and confirm each step", "Ask for an ETA and a reference number", "Insist politely on urgency"],
+    chunks: ["My internet has been down since…", "I've already restarted the router.", "The light is blinking red.", "Could you give me a reference number?", "I really need it fixed today, I work from home."]
+  },
+  smalltalk: [
+    "What's the worst bug you've ever had to fix?",
+    "How do you deal with stress when something breaks in production?",
+    "Have you ever made a big mistake at work? What happened?",
+    "What's the most annoying tech problem in your daily life?",
+    "Do you think it's better to work fast or to work carefully?",
+    "What did you learn from your biggest failure?"
+  ],
+  escrita: {
+    tarefa: "Escreva um relatório de incidente (RCA) de um problema real ou inventado: resumo, linha do tempo, impacto, causa raiz, correção e action items.",
+    dicas: ["Linha do tempo com horários e past perfect", "Tom sem culpados: \"a process gap\", não \"João errou\"", "Termine com \"Going forward…\""]
+  },
+  monologo: "📏 BENCHMARK DO MÊS 2: explique a arquitetura do seu projeto atual e os principais desafios (3 min). Compare com as semanas 1 e 4.",
+  lazer: "Margin Call (filme) — uma noite de crise numa empresa, linguagem de negócios sob pressão.",
+  tempoMorto: [
+    "Escreva os comentários dos seus tickets de bug em inglês",
+    "Ouça um episódio de podcast de dev sobre incidentes/outages",
+    "Quando algo der errado no seu dia, narre em inglês: \"It turned out that…\""
+  ],
+  recursos: [
+    { n: "blameless postmortem explained", t: "yt", lvl: "🟡", tema: "Trabalho", nota: "Cultura de post-mortem" },
+    { n: "Microsoft Learn plugin trace log", t: "web", lvl: "🟡", tema: "Dev", url: "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/logging-tracing", nota: "Vocabulário de debugging" },
+    { n: "Fireship how big outages happen", t: "yt", lvl: "🔴", tema: "Dev", nota: "Rápido — assista 2x" },
+    { n: "Business English Pod apologizing to a customer", t: "pod", lvl: "🟢", tema: "Trabalho", nota: "Como se desculpar profissionalmente" },
+    { n: "Margin Call", t: "tv", lvl: "🔴", tema: "Finanças", nota: "Filme da semana" }
+  ]
+});

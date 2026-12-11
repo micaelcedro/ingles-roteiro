@@ -1,0 +1,180 @@
+(window.WEEKS = window.WEEKS || []).push({
+  n: 5, fase: "Fase 1 — Fundação",
+  tema: "Explicar como uma solução funciona",
+  objetivo: "Explicar a arquitetura de uma solução Dynamics 365 com clareza: o que dispara o quê, onde os dados ficam e como tudo se conecta.",
+  gramatica: {
+    titulo: "Voz passiva (explicar sistemas)",
+    explicacao: [
+      "Em explicações técnicas, o importante é O QUE acontece com o dado, não QUEM faz. Por isso a **passiva** (be + particípio) é muito comum: \"The record is created by the integration.\" \"The email is sent automatically.\"",
+      "Presente: is/are + particípio (\"The plugin is triggered on update\"). Passado: was/were + particípio (\"The data was migrated last year\"). Futuro/modal: will be / can be / should be + particípio (\"It will be deployed on Friday\").",
+      "Use \"by\" só quando o agente importa: \"The flow is triggered by a new case.\"",
+      "Erros típicos: esquecer o verbo be (\"The email sent automatically\" ❌ → \"The email is sent automatically\" ✅) e usar o passado no lugar do particípio (\"was builded\" ❌ → \"was built\" ✅)."
+    ],
+    exemplos: [
+      "The plugin is triggered when a contact is updated.",
+      "All the data is stored in Dataverse.",
+      "The invoices are sent to the ERP every hour.",
+      "This solution was built three years ago.",
+      "Errors are logged in Application Insights.",
+      "The new version will be deployed on Friday."
+    ],
+    exercicios: [
+      ["The flow ___ (trigger) when a new case is created. (presente)", "is triggered"],
+      ["All the files ___ (store) in SharePoint. (presente)", "are stored"],
+      ["The old system ___ (build) in 2015. (passado)", "was built"],
+      ["The data ___ (migrate) next month. (futuro)", "will be migrated"],
+      ["Errors should ___ (log) automatically.", "be logged"],
+      ["Corrija: \"The email sent to the customer.\" → The email ___ sent to the customer.", "is|was"]
+    ]
+  },
+  vocab: [
+    ["architecture", "arquitetura", "Let me show you the high-level architecture."],
+    ["high-level overview", "visão geral", "I'll start with a high-level overview."],
+    ["under the hood", "por baixo dos panos", "Under the hood, it's just a plugin."],
+    ["end-to-end", "de ponta a ponta", "Let's go through the process end-to-end."],
+    ["data flow", "fluxo de dados", "This diagram shows the data flow."],
+    ["environment", "ambiente", "We have three environments: dev, test and prod."],
+    ["tenant", "tenant / locatário", "All environments are in the same tenant."],
+    ["solution", "solução (pacote de componentes)", "The changes are in the Sales solution."],
+    ["managed / unmanaged solution", "solução gerenciada / não gerenciada", "We only deploy managed solutions to production."],
+    ["solution layer", "camada de solução", "The form is overwritten by another solution layer."],
+    ["publisher / prefix", "publicador / prefixo", "Our publisher prefix is 'abc'."],
+    ["to import / export a solution", "importar / exportar uma solução", "I exported the solution from dev."],
+    ["pipeline", "pipeline (de deploy)", "The pipeline deploys the solution automatically."],
+    ["ALM", "gestão do ciclo de vida", "We follow ALM best practices."],
+    ["source control", "controle de versão", "All the code is in source control."],
+    ["component", "componente", "Each component belongs to a solution."],
+    ["relationship (1:N, N:N)", "relacionamento", "There's a one-to-many relationship between account and contract."],
+    ["plugin step", "etapa de plugin", "The plugin step is registered on update."],
+    ["pre-operation / post-operation", "pré-operação / pós-operação", "We run validation in pre-operation."],
+    ["synchronous / asynchronous", "síncrono / assíncrono", "This plugin runs asynchronously."],
+    ["to trigger", "disparar", "What triggers the flow?"],
+    ["to be triggered by", "ser disparado por", "The flow is triggered by a status change."],
+    ["event / message", "evento / mensagem", "The plugin listens to the Update message."],
+    ["execution context", "contexto de execução", "We get the target from the execution context."],
+    ["target", "registro alvo", "The target contains only the changed fields."],
+    ["pre-image / post-image", "imagem pré / pós", "We use a pre-image to compare the old value."],
+    ["Azure Function", "Azure Function", "The heavy processing runs in an Azure Function."],
+    ["Service Bus", "Service Bus (fila)", "Messages are sent to a Service Bus queue."],
+    ["queue", "fila", "The queue absorbs the peaks."],
+    ["webhook", "webhook", "A webhook notifies the external system."],
+    ["custom API", "API personalizada", "We created a custom API for the calculation."],
+    ["web resource", "recurso da web (JS/HTML)", "The JavaScript is in a web resource."],
+    ["form script", "script de formulário", "A form script hides the field."],
+    ["command bar / ribbon", "barra de comandos", "We added a button to the command bar."],
+    ["business rule", "regra de negócio", "A business rule makes the field mandatory."],
+    ["connector", "conector", "We use the SharePoint connector."],
+    ["connection reference", "referência de conexão", "Update the connection reference after import."],
+    ["environment variable", "variável de ambiente", "The API URL is an environment variable."],
+    ["application user", "usuário de aplicação", "The integration uses an application user."],
+    ["authentication", "autenticação", "Authentication is done with OAuth."],
+    ["Web API", "Web API", "The portal calls the Dataverse Web API."],
+    ["FetchXML / query", "FetchXML / consulta", "The view is based on a FetchXML query."],
+    ["to retrieve", "buscar / recuperar (dados)", "The plugin retrieves the related contacts."],
+    ["to create / update / delete", "criar / atualizar / excluir", "The flow updates the record."],
+    ["bulk / batch", "em massa / em lote", "We import records in batches of 1,000."],
+    ["throttling / API limits", "limitação / limites de API", "We hit the API limits during the migration."],
+    ["timeout", "tempo esgotado", "Plugins have a two-minute timeout."],
+    ["retry", "nova tentativa", "The function retries three times."],
+    ["logging", "registro de logs", "Logging is essential for integrations."],
+    ["trace log", "log de rastreamento", "Check the plugin trace log."],
+    ["to be stored in", "ser armazenado em", "Documents are stored in SharePoint."],
+    ["to be handled by", "ser tratado por", "Errors are handled by a separate flow."],
+    ["to be sent to", "ser enviado para", "The invoice is sent to the ERP."],
+    ["to be built on", "ser construído sobre", "The portal is built on Power Pages."],
+    ["on top of", "em cima de", "We built a custom layer on top of the standard app."],
+    ["behind the scenes", "nos bastidores", "Behind the scenes, a flow updates the status."],
+    ["first … then … finally", "primeiro… depois… por fim", "First the record is created, then the plugin runs."],
+    ["as soon as", "assim que", "As soon as the case is closed, the survey is sent."],
+    ["once", "uma vez que / assim que", "Once the quote is approved, an order is created."],
+    ["whenever", "sempre que", "Whenever a contact changes, the ERP is updated."],
+    ["in other words", "em outras palavras", "In other words, it runs in the background."],
+    ["the idea is that", "a ideia é que", "The idea is that users never see the integration."],
+    ["to keep in sync", "manter sincronizado", "The two systems are kept in sync every hour."],
+    ["single source of truth", "fonte única da verdade", "Dynamics is the single source of truth for customers."],
+    ["diagram", "diagrama", "Let me share the diagram."],
+    ["to zoom in", "dar zoom / detalhar", "Let me zoom in on this part."],
+    ["Does that make sense so far?", "Faz sentido até aqui?", "Does that make sense so far?"],
+    ["to onboard (a developer)", "integrar (um dev)", "I'm onboarding a new developer this week."],
+    ["documentation", "documentação", "It's all in the documentation."],
+    ["naming convention", "convenção de nomes", "Please follow our naming convention."],
+    ["sandbox", "sandbox (ambiente isolado)", "Plugins run in a sandbox."]
+  ],
+  dialogo: {
+    titulo: "Explaining the architecture to a new developer",
+    contexto: "Você está fazendo o onboarding de um dev novo no projeto.",
+    falas: [
+      ["Raj", "So, how does the order process work end-to-end?"],
+      ["You", "Let me start with a high-level overview, and then we can zoom in."],
+      ["You", "First, the quote is created by the sales rep in Dynamics."],
+      ["You", "Once the quote is approved, an order is generated automatically."],
+      ["Raj", "Is that done by a plugin or a flow?"],
+      ["You", "By a plugin. It's registered on the Update message, in post-operation, and it runs asynchronously."],
+      ["Raj", "Got it. And how does the order get to the ERP?"],
+      ["You", "Behind the scenes, the order is sent to a Service Bus queue, and an Azure Function picks it up."],
+      ["You", "The function calls the ERP API. If it fails, it retries three times."],
+      ["Raj", "Where are the errors logged?"],
+      ["You", "Everything is logged in Application Insights, and failed messages are moved to a dead-letter queue."],
+      ["You", "Does that make sense so far?"],
+      ["Raj", "Yes. Why didn't you use Power Automate for the integration?"],
+      ["You", "Good question. Volume was the main reason. We process thousands of orders a day."]
+    ],
+    chave: [1, 3, 5, 7, 11]
+  },
+  leitura: {
+    titulo: "What happens when you click Save",
+    texto: [
+      "For a user, clicking Save on a form is a simple action. For the platform, it's the beginning of a long chain of events. Understanding this chain is one of the most important skills for a Dynamics developer.",
+      "First, client-side logic is executed in the browser. Form scripts and business rules can validate fields or stop the save. If everything is valid, the request is sent to the server through the Web API.",
+      "On the server, the request goes through the event pipeline. Synchronous plugins registered in pre-validation and pre-operation are executed before the data is written to the database. This is where most validations are done, because an error here cancels the whole transaction.",
+      "After the record is saved, post-operation plugins run, and asynchronous processes are queued: async plugins, cloud flows and webhooks. These are executed a few seconds later, which is why a user sometimes refreshes the page and sees a value that wasn't there before."
+    ],
+    perguntas: [
+      "Explain, in your own words, what happens when a user clicks Save.",
+      "When would you validate data in a form script, and when in a plugin?",
+      "Describe a bug you had because something ran asynchronously.",
+      "What would you explain first to a new developer on your project?",
+      "Use three passive sentences to describe a process in your current system."
+    ]
+  },
+  roleplay: {
+    titulo: "Onboarding: explicando a arquitetura para um dev novo",
+    papel: "Raj, a new senior developer from India who knows .NET well but is new to Dynamics 365, and asks lots of 'why' questions",
+    cenario: "I'm onboarding Raj. I need to explain the architecture of our solution end-to-end (environments, solutions, plugins, flows, integrations, logging). Raj interrupts with questions about why we chose each approach.",
+    objetivos: ["Start with a high-level overview, then zoom in", "Use the passive voice at least 6 times", "Check understanding ('Does that make sense so far?')", "Justify one technical decision"],
+    chunks: ["Let me start with a high-level overview.", "The record is created by…", "Behind the scenes…", "Once…, …", "Does that make sense so far?"]
+  },
+  vidaReal: {
+    titulo: "No médico / na farmácia no exterior",
+    papel: "a pharmacist in a pharmacy in the United States",
+    cenario: "I'm traveling and I've had a headache and a sore throat for two days. I go to a pharmacy, describe the symptoms, ask what I can take, how often, side effects and whether I need a prescription.",
+    objetivos: ["Describe symptoms and how long you've had them", "Ask about dosage and side effects", "Mention an allergy", "Check understanding of the instructions"],
+    chunks: ["I've had a headache for two days.", "Do I need a prescription for this?", "How often should I take it?", "Are there any side effects?", "I'm allergic to…"]
+  },
+  smalltalk: [
+    "How would you explain your job to a child?",
+    "What's the most complex system you've ever worked on?",
+    "Which technology do you enjoy working with the most? Why?",
+    "Have you ever had to explain something technical to a non-technical person?",
+    "What's something in your house that you'd love to understand how it works?",
+    "What was the first program you ever wrote?"
+  ],
+  escrita: {
+    tarefa: "Escreva a seção \"Architecture overview\" da documentação do seu projeto (ou de um projeto que você conhece): componentes, fluxo de dados e onde os erros são tratados.",
+    dicas: ["Use passiva: is triggered, is stored, is sent, is handled", "Conecte com first / once / as soon as / finally", "Uma frase por componente"]
+  },
+  monologo: "Faça o \"tour da arquitetura\": explique de ponta a ponta um fluxo real do seu sistema (ex.: do cadastro de um cliente até a integração), como num onboarding.",
+  lazer: "Mr. Robot T1E1 (mais difícil — use legenda em inglês) ou continue Silicon Valley.",
+  tempoMorto: [
+    "Faça rubber duck em inglês ao depurar código esta semana",
+    "Assista 1 vídeo de Scott Durow ou Microsoft Mechanics por dia (curto)",
+    "Leia a doc de \"event execution pipeline\" no Microsoft Learn (en-us)"
+  ],
+  recursos: [
+    { n: "Microsoft Learn event framework Dataverse", t: "web", lvl: "🟡", tema: "Dev", url: "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/event-framework", nota: "Exatamente o tema da leitura" },
+    { n: "Scott Durow Dataverse plugins", t: "yt", lvl: "🟡", tema: "Dev", nota: "Dev Dataverse em inglês" },
+    { n: "Microsoft Mechanics Power Platform", t: "yt", lvl: "🟢", tema: "Dev", nota: "Explicações curtas com roteiro" },
+    { n: ".NET Rocks!", t: "pod", lvl: "🟡", tema: "Dev", nota: "Podcast de .NET" },
+    { n: "Mr. Robot", t: "tv", lvl: "🔴", tema: "Dev", nota: "Série da semana (desafio)" }
+  ]
+});

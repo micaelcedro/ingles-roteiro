@@ -1,0 +1,182 @@
+(window.WEEKS = window.WEEKS || []).push({
+  n: 2, fase: "Fase 1 — Fundação",
+  tema: "Daily stand-up e status updates",
+  objetivo: "Dar updates curtos e claros (o que fiz, o que vou fazer, bloqueios) e falar de progresso sem travar.",
+  gramatica: {
+    titulo: "Present Perfect vs Past Simple",
+    explicacao: [
+      "**Past Simple** = ação terminada num momento definido do passado: \"I fixed the bug yesterday.\" \"We deployed on Monday.\" Se tem yesterday, last week, on Monday, at 3 p.m. → Past Simple.",
+      "**Present Perfect** (have/has + particípio) = resultado que importa AGORA, sem momento definido: \"I've finished the plugin.\" (está pronto agora). Muito usado em updates: already, yet, just, so far, since, for.",
+      "Já: \"I've already merged it.\" Ainda não: \"I haven't tested it yet.\" Acabei de: \"I've just pushed the fix.\" Até agora: \"So far, we've migrated 80% of the data.\"",
+      "Erro típico: \"I have finished it yesterday\" ❌ → \"I finished it yesterday\" ✅. Se você diz QUANDO, use o Past Simple."
+    ],
+    exemplos: [
+      "Yesterday I worked on the email integration.",
+      "I've finished the unit tests, but I haven't deployed them yet.",
+      "I've just pushed the fix to the dev branch.",
+      "So far, we've migrated about eighty percent of the accounts.",
+      "We had a call with the client on Tuesday.",
+      "Have you reviewed my pull request yet?"
+    ],
+    exercicios: [
+      ["Yesterday I ___ (finish) the validation plugin.", "finished"],
+      ["I ___ (already / merge) the pull request.", "have already merged|'ve already merged|i've already merged"],
+      ["We ___ (not / test) it in UAT yet.", "haven't tested|have not tested"],
+      ["She ___ (deploy) the hotfix last night.", "deployed"],
+      ["So far, we ___ (fix) twelve bugs this sprint.", "have fixed|'ve fixed|we've fixed"],
+      ["___ you ___ (talk) to the client yet? (2 palavras: Have + particípio)", "have talked"]
+    ]
+  },
+  vocab: [
+    ["stand-up / daily", "reunião diária", "Let's discuss it after the stand-up."],
+    ["quick update", "atualização rápida", "Just a quick update on the migration."],
+    ["status update", "atualização de status", "I'll send a status update by email."],
+    ["ticket / work item", "chamado / item de trabalho", "I picked up a new ticket this morning."],
+    ["backlog", "backlog / lista de pendências", "That story is still in the backlog."],
+    ["sprint", "sprint", "We have three days left in this sprint."],
+    ["user story", "história de usuário", "This user story is too big for one sprint."],
+    ["task", "tarefa", "I split the story into four tasks."],
+    ["in progress", "em andamento", "The integration is still in progress."],
+    ["blocked", "bloqueado", "I'm blocked until I get access to the environment."],
+    ["blocker", "impedimento", "My only blocker is the missing API key."],
+    ["done", "concluído", "The form changes are done."],
+    ["to wrap up", "finalizar", "I'm wrapping up the unit tests today."],
+    ["to pick up (a ticket)", "pegar (um chamado)", "I'll pick up the next ticket after lunch."],
+    ["pull request (PR)", "pull request", "I opened a pull request for the plugin."],
+    ["code review", "revisão de código", "Can someone do a code review for me?"],
+    ["to merge", "fazer merge", "I merged the branch this morning."],
+    ["to deploy", "implantar / publicar", "We deployed the solution to UAT."],
+    ["environment (dev / test / UAT / prod)", "ambiente", "The bug only happens in the test environment."],
+    ["to be on track", "estar dentro do prazo", "We're on track to finish by Friday."],
+    ["behind schedule", "atrasado", "We're a bit behind schedule because of the data issues."],
+    ["ahead of schedule", "adiantado", "The UI work is ahead of schedule."],
+    ["ETA", "previsão de entrega", "What's the ETA for the fix?"],
+    ["dependency", "dependência", "This task has a dependency on the API team."],
+    ["to wait on", "estar esperando (algo/alguém)", "I'm waiting on the client's feedback."],
+    ["to unblock", "desbloquear", "Can you help me unblock this?"],
+    ["to follow up", "dar seguimento / cobrar", "I'll follow up with the infra team."],
+    ["heads-up", "aviso prévio", "Just a heads-up: the deployment might take longer."],
+    ["so far", "até agora", "So far, everything looks good."],
+    ["already", "já", "I've already fixed it."],
+    ["yet", "ainda (neg.) / já (perg.)", "I haven't tested it yet."],
+    ["just", "acabei de", "I've just pushed the changes."],
+    ["still", "ainda", "I'm still investigating the issue."],
+    ["to make progress", "avançar / progredir", "We made good progress yesterday."],
+    ["to get stuck", "travar / empacar", "I got stuck on a permissions issue."],
+    ["to sort out", "resolver", "We sorted out the access problem."],
+    ["to look into", "investigar / verificar", "I'll look into it this afternoon."],
+    ["to investigate", "investigar", "I'm investigating why the flow failed."],
+    ["root cause", "causa raiz", "We still don't know the root cause."],
+    ["to reproduce", "reproduzir (um bug)", "I couldn't reproduce the error in dev."],
+    ["to fix", "corrigir", "I fixed the null reference error."],
+    ["workaround", "solução de contorno", "There's a workaround for now."],
+    ["hotfix", "correção urgente", "We need a hotfix in production."],
+    ["release", "versão / liberação", "It'll go in the next release."],
+    ["to roll out", "liberar gradualmente", "We'll roll out the feature next week."],
+    ["sprint planning", "planejamento da sprint", "Let's estimate it in sprint planning."],
+    ["retrospective (retro)", "retrospectiva", "We should bring this up in the retro."],
+    ["story points", "pontos de história", "We estimated it at five story points."],
+    ["acceptance criteria", "critérios de aceite", "The acceptance criteria aren't clear."],
+    ["definition of done", "definição de pronto", "Unit tests are part of our definition of done."],
+    ["unit test", "teste unitário", "I added unit tests for the plugin."],
+    ["branch", "branch", "I created a new branch for this feature."],
+    ["commit", "commit", "I'll commit the changes before lunch."],
+    ["to refactor", "refatorar", "I refactored the old code."],
+    ["technical debt", "dívida técnica", "This workaround will create technical debt."],
+    ["to prioritize", "priorizar", "We need to prioritize the critical bugs."],
+    ["urgent", "urgente", "It's not urgent, it can wait until tomorrow."],
+    ["to take over", "assumir (tarefa de alguém)", "I'll take over Ana's tickets while she's away."],
+    ["to hand over", "passar (uma tarefa)", "I'll hand over the task before my vacation."],
+    ["out of office (OOO)", "fora do escritório / ausente", "I'll be out of office on Friday."],
+    ["to catch up", "se atualizar / conversar", "Let's catch up after the meeting."],
+    ["to sync", "alinhar rapidamente", "Can we sync for ten minutes?"],
+    ["async", "assíncrono (por mensagem)", "Let's handle that async."],
+    ["to update the board", "atualizar o quadro", "Don't forget to update the board."],
+    ["Azure DevOps", "Azure DevOps", "The tickets are in Azure DevOps."],
+    ["to assign", "atribuir", "Can you assign that ticket to me?"],
+    ["to close / reopen a ticket", "fechar / reabrir um chamado", "The tester reopened my ticket."],
+    ["nothing major", "nada de mais", "Nothing major, just small fixes."],
+    ["on my plate", "na minha lista / sob minha responsabilidade", "I have a lot on my plate this week."],
+    ["to be almost there", "estar quase lá", "The integration is almost there."],
+    ["moving on", "seguindo / próximo assunto", "Moving on to the next item."],
+    ["that's it from me", "é isso da minha parte", "That's it from me, thanks."],
+    ["over to you", "com você / sua vez", "That's my update. Over to you, Ana."]
+  ],
+  dialogo: {
+    titulo: "Daily stand-up with a blocker",
+    contexto: "Daily do time. Você dá seu update e tem um bloqueio.",
+    falas: [
+      ["Ana", "Good morning, everyone. Let's keep it quick. Lucas, do you want to start?"],
+      ["You", "Sure. Yesterday I finished the validation plugin and opened a pull request."],
+      ["You", "Today I'm going to work on the email integration."],
+      ["You", "I have one blocker: I still don't have access to the test environment."],
+      ["Ana", "How long have you been waiting for that?"],
+      ["You", "Since Monday. I've already sent two emails to the infra team, but they haven't replied yet."],
+      ["Ana", "Okay, I'll follow up with them right after the call."],
+      ["You", "Thanks. In the meantime, I can work on the unit tests, so I'm not completely stuck."],
+      ["Ben", "Quick question, Lucas. Has anyone reviewed your pull request?"],
+      ["You", "Not yet. Could you take a look today?"],
+      ["Ben", "Sure, I'll review it after lunch."],
+      ["Ana", "Great. Are we still on track for the demo on Friday?"],
+      ["You", "I think so. The plugin is done, and the integration is almost there."],
+      ["You", "That's it from me. Over to you, Ben."]
+    ],
+    chave: [1, 3, 5, 7, 12]
+  },
+  leitura: {
+    titulo: "Why daily stand-ups go wrong (and how to fix them)",
+    texto: [
+      "The daily stand-up was designed to be short: fifteen minutes, three questions, and everyone gets back to work. But in many teams it has become a long meeting where people describe every little detail of their day.",
+      "The most common problem is that people report activity instead of progress. \"I worked on the integration\" says nothing. \"I've finished the mapping and I'm testing the error handling today\" tells the team exactly where things are.",
+      "Another problem is hiding blockers. Many developers, especially when they speak in a second language, prefer to say \"everything is fine\" and try to solve the problem alone. This usually makes things worse. A blocker mentioned early is a small problem; a blocker discovered on Friday is a missed deadline.",
+      "A good update has three parts: what you've done, what you're going to do, and what's in your way. If a topic needs more than one minute, say \"let's take this offline\" and discuss it after the meeting with the right people."
+    ],
+    perguntas: [
+      "How long are the daily stand-ups in your team? Are they efficient?",
+      "Do you report activity or progress? Give an example of each.",
+      "Have you ever hidden a blocker? What happened?",
+      "What would you change in your team's stand-up?",
+      "Give your real update from yesterday in three sentences."
+    ]
+  },
+  roleplay: {
+    titulo: "Daily stand-up com bloqueio",
+    papel: "Ana, a direct and slightly impatient Scrum Master who wants short, precise updates",
+    cenario: "Daily stand-up. I give my update: what I did yesterday, what I'll do today and a blocker (I don't have access to an environment / I'm waiting on an API from another team). Ana asks how long I've been blocked, what I've already tried, and whether we're still on track for the sprint demo.",
+    objetivos: ["Give the update in under 60 seconds", "Use Present Perfect (already / yet / just / so far) at least 4 times", "Explain the blocker and what you've already tried", "Say whether you're on track and why"],
+    chunks: ["Yesterday I finished…", "I've already…, but I haven't… yet.", "My only blocker is…", "In the meantime, I can…", "We're on track for Friday."]
+  },
+  vidaReal: {
+    titulo: "Pedindo comida num restaurante",
+    papel: "a friendly waiter in a busy restaurant in New York",
+    cenario: "I'm having dinner at a restaurant in New York. The waiter greets me, asks about drinks, explains the specials, takes my order, and later asks how everything was. I have a food restriction (I don't eat seafood) and want to split the bill with a friend.",
+    objetivos: ["Order a drink, a starter and a main course", "Ask what a dish comes with and mention a restriction", "Ask for the check and to split the bill", "Ask about the tip"],
+    chunks: ["Could I get…?", "What does it come with?", "I'm allergic to… / I don't eat…", "Could we get the check, please?", "Can we split the bill?"]
+  },
+  smalltalk: [
+    "How was your morning so far?",
+    "What have you been working on this week?",
+    "Have you tried any new restaurant recently?",
+    "What's the best thing that's happened to you this month?",
+    "Have you ever worked on a project that went really wrong?",
+    "What did you do last weekend?"
+  ],
+  escrita: {
+    tarefa: "Escreva um status update por e-mail para seu gerente: o que foi feito na semana, o que falta, um bloqueio e se o projeto está no prazo.",
+    dicas: ["Use already / yet / just / so far", "Past Simple quando disser QUANDO (on Monday, yesterday)", "Termine com os próximos passos"]
+  },
+  monologo: "Dê o seu update REAL de stand-up desta semana inteira: o que você fez, o que ainda não fez, o que vai fazer e o que te bloqueou.",
+  lazer: "Silicon Valley T1E1 (legenda em inglês) — observe como os personagens falam de progresso e problemas.",
+  tempoMorto: [
+    "Antes da daily real, ensaie seu update em inglês (mesmo que a reunião seja em português)",
+    "Ouça 1 episódio de Business English Pod sobre meetings/updates",
+    "No Azure DevOps/Jira, escreva os comentários dos tickets em inglês"
+  ],
+  recursos: [
+    { n: "Business English Pod status update meeting", t: "pod", lvl: "🟢", tema: "Trabalho", nota: "Diálogos de reunião de status" },
+    { n: "daily stand-up meeting example scrum", t: "yt", lvl: "🟢", tema: "Trabalho", nota: "Veja exemplos reais de dailies" },
+    { n: "Oxford Online English present perfect", t: "yt", lvl: "🟢", tema: "Gramática", nota: "Aula do tópico da semana" },
+    { n: "The Indicator from Planet Money", t: "pod", lvl: "🟢", tema: "Finanças", nota: "10 min no deslocamento" },
+    { n: "Silicon Valley", t: "tv", lvl: "🟡", tema: "Dev", nota: "Série da semana" }
+  ]
+});

@@ -1,0 +1,180 @@
+(window.WEEKS = window.WEEKS || []).push({
+  n: 12, fase: "Fase 1 — Fundação",
+  tema: "Demo e apresentação (sprint review)",
+  objetivo: "Apresentar uma demo com estrutura clara, conectar ideias com fluidez, responder perguntas ao vivo — e medir sua evolução nas 12 semanas.",
+  benchmark: true,
+  gramatica: {
+    titulo: "Conectores e marcadores de discurso",
+    explicacao: [
+      "Conectores são o que faz uma apresentação soar fluente e organizada. Sem eles, você fala frases soltas; com eles, conduz o público.",
+      "**Sequência**: first of all, to begin with, then, next, after that, finally. **Adição**: also, in addition, moreover, on top of that. **Contraste**: however, although, even though, whereas, on the other hand. **Causa e consequência**: because, since, so, therefore, as a result. **Finalidade**: to, in order to, so that. **Exemplo**: for example, for instance, such as. **Resumo**: to sum up, in short, overall.",
+      "Atenção à pontuação/estrutura: although + frase (\"Although it's fast, it's expensive\"); despite + substantivo/-ing (\"Despite the delay, we delivered\"); however começa uma nova frase (\"It's fast. However, it's expensive.\").",
+      "Para demos: \"Let me show you…\", \"As you can see…\", \"Now I'm going to…\", \"Moving on to…\", \"To wrap up…\"."
+    ],
+    exemplos: [
+      "First of all, let me show you the new approval process.",
+      "Although the form looks the same, the logic behind it is completely new.",
+      "As a result, approvals now take minutes instead of days.",
+      "We added validation in order to avoid duplicate records.",
+      "Moving on to the dashboard, as you can see, the data is updated in real time.",
+      "To sum up, we delivered three features and fixed twelve bugs."
+    ],
+    exercicios: [
+      ["___ the delay, we delivered everything. (apesar de + substantivo)", "despite|in spite of"],
+      ["___ it's a small change, it saves a lot of time. (embora + frase)", "although|even though|though"],
+      ["It's fast. ___, it's expensive. (contraste, nova frase)", "however"],
+      ["We added a queue ___ to handle the peaks. (para — 2 palavras: in order)", "in order"],
+      ["Approvals are automatic now. As a ___, the process is faster.", "result"],
+      ["To ___ up, the sprint was a success. (resumindo)", "sum|wrap"]
+    ]
+  },
+  vocab: [
+    ["to present", "apresentar", "I'm going to present the new features."],
+    ["demo / to demo", "demonstração / demonstrar", "Let me demo the new form."],
+    ["sprint review", "revisão da sprint", "The sprint review is on Friday."],
+    ["slide", "slide", "I'll skip this slide."],
+    ["overview", "visão geral", "Here's a quick overview of the sprint."],
+    ["agenda", "pauta", "Let me quickly go through the agenda."],
+    ["first of all", "antes de tudo", "First of all, thanks for joining."],
+    ["to begin with", "para começar", "To begin with, let's look at the problem."],
+    ["after that", "depois disso", "After that, the manager approves it."],
+    ["finally", "por fim", "Finally, the order is sent to the ERP."],
+    ["moreover / furthermore", "além disso (formal)", "Moreover, it reduces manual work."],
+    ["in addition", "além disso", "In addition, we fixed twelve bugs."],
+    ["on top of that", "além disso (informal)", "On top of that, it's faster."],
+    ["however", "no entanto", "However, there's one limitation."],
+    ["although / even though", "embora / mesmo que", "Although it's simple, it saves hours."],
+    ["despite", "apesar de", "Despite the delays, we delivered."],
+    ["whereas", "ao passo que", "The old process took days, whereas now it takes minutes."],
+    ["therefore", "portanto", "Therefore, we recommend option B."],
+    ["as a result", "como resultado", "As a result, errors dropped by 80%."],
+    ["in order to", "a fim de", "We cache the data in order to improve performance."],
+    ["so that", "para que", "We log everything so that we can debug faster."],
+    ["for instance", "por exemplo", "For instance, a sales rep can approve small discounts."],
+    ["such as", "como (exemplos)", "Features such as approvals and alerts."],
+    ["in other words", "em outras palavras", "In other words, no more spreadsheets."],
+    ["to sum up / in summary", "resumindo", "To sum up, we delivered three features."],
+    ["to wrap up", "encerrar", "To wrap up, let's look at next steps."],
+    ["key takeaway", "principal mensagem", "The key takeaway is that it's fully automated."],
+    ["highlight", "destaque", "The highlight of this sprint is the new dashboard."],
+    ["to point out", "destacar / apontar", "I'd like to point out one thing."],
+    ["as you can see", "como vocês podem ver", "As you can see, the data is updated instantly."],
+    ["let me show you", "deixa eu mostrar", "Let me show you how it works."],
+    ["on the left / right", "à esquerda / direita", "On the left, you can see the filters."],
+    ["at the top / bottom", "em cima / embaixo", "At the top of the form, there's a new button."],
+    ["to click on", "clicar em", "Now I click on Approve."],
+    ["to drill down", "detalhar (no relatório)", "You can drill down by region."],
+    ["to scroll down", "rolar para baixo", "If I scroll down, you can see the history."],
+    ["enhancement / improvement", "melhoria", "This is a small enhancement requested by the users."],
+    ["user feedback", "feedback dos usuários", "We changed it based on user feedback."],
+    ["release notes", "notas de versão", "I'll send the release notes after the call."],
+    ["roadmap", "roteiro / planejamento", "This is on the roadmap for Q3."],
+    ["next sprint", "próxima sprint", "In the next sprint, we'll focus on reports."],
+    ["Q&A", "perguntas e respostas", "We'll have time for Q&A at the end."],
+    ["Any questions so far?", "Alguma pergunta até aqui?", "Any questions so far?"],
+    ["That's a great question", "Ótima pergunta", "That's a great question, let me show you."],
+    ["Let me come back to that", "Volto nisso depois", "Let me come back to that at the end."],
+    ["I don't have that information right now", "Não tenho essa informação agora", "I don't have that information right now, but I'll check."],
+    ["to recap", "recapitular", "Just to recap, here's what we did."],
+    ["to emphasize", "enfatizar", "I want to emphasize the security changes."],
+    ["value / benefit", "valor / benefício", "The main benefit is time saved."],
+    ["to save time", "economizar tempo", "It saves each user about an hour a day."],
+    ["efficiency / productivity", "eficiência / produtividade", "Productivity went up after go-live."],
+    ["adoption", "adoção (pelos usuários)", "User adoption is our main goal."],
+    ["training", "treinamento", "We'll run a training session next week."],
+    ["rollout", "implantação gradual", "The rollout starts with the sales team."],
+    ["metric", "métrica", "Which metric matters most to you?"],
+    ["before and after", "antes e depois", "Here's a before and after comparison."],
+    ["to walk through", "percorrer / explicar passo a passo", "Let me walk you through the process."],
+    ["Now I'm going to…", "Agora eu vou…", "Now I'm going to create a new order."],
+    ["Moving on to…", "Passando para…", "Moving on to the reports."],
+    ["Bear with me", "Só um instante (paciência)", "Bear with me, the page is loading."],
+    ["live demo", "demo ao vivo", "Live demos always fail at the worst moment."],
+    ["test data", "dados de teste", "This is just test data."],
+    ["Can everyone see this?", "Todos conseguem ver?", "Can everyone see this clearly?"],
+    ["to get feedback", "receber feedback", "We'd love to get your feedback."],
+    ["to sign off on", "aprovar formalmente", "Can you sign off on this feature?"],
+    ["to follow up", "dar seguimento", "I'll follow up with the details."],
+    ["Thanks for your time", "Obrigado pelo seu tempo", "Thanks for your time, everyone."],
+    ["overall", "no geral", "Overall, it was a very productive sprint."],
+    ["confident", "confiante", "I feel much more confident presenting in English."],
+    ["to stumble", "tropeçar / travar (ao falar)", "It's okay to stumble, just keep going."]
+  ],
+  dialogo: {
+    titulo: "Sprint review demo",
+    contexto: "Você apresenta a demo da sprint para o cliente.",
+    falas: [
+      ["You", "Hi everyone, thanks for joining. First of all, let me quickly go through the agenda."],
+      ["You", "I'm going to show you the new approval process, then the dashboard, and finally the next steps."],
+      ["You", "Let me share my screen. Can everyone see this?"],
+      ["Linda", "Yes, we can see it."],
+      ["You", "Great. To begin with, this is the quote form. As you can see, it looks the same."],
+      ["You", "However, the logic behind it is completely new. Now I'm going to submit a quote with a 15% discount."],
+      ["You", "Since the discount is above 10%, an approval request is sent to the manager automatically."],
+      ["Linda", "Does the manager get an email?"],
+      ["You", "That's a great question. Yes, and they can approve it directly from Teams, so that nothing gets stuck."],
+      ["You", "As a result, approvals now take minutes instead of days."],
+      ["You", "Moving on to the dashboard. On the left, you can filter by region, and you can drill down by sales rep."],
+      ["Linda", "That's exactly what the directors wanted."],
+      ["You", "To sum up, we delivered both features and fixed eight bugs. In the next sprint, we'll focus on reports."],
+      ["You", "Any questions? Otherwise, thanks for your time, everyone."]
+    ],
+    chave: [0, 5, 6, 9, 12]
+  },
+  leitura: {
+    titulo: "How to give a demo people remember",
+    texto: [
+      "Most demos fail for the same reason: the presenter shows features instead of telling a story. Clicking through ten screens in silence, or explaining every field on a form, is the fastest way to lose an audience.",
+      "Good demos start with the problem. \"Today, approving a discount takes three days and five emails.\" Then they show the solution in action, using realistic data, and finish with the result: \"Now it takes two minutes.\" This before-and-after structure makes the value obvious, even for people who aren't technical.",
+      "Structure matters too. Tell people what you're going to show, show it, and then summarize what they saw. Connectors like \"first of all\", \"moving on to\" and \"to sum up\" work like road signs: they help the audience follow you, especially when they're listening in a second language.",
+      "Finally, prepare for things to go wrong. Live demos fail at the worst moments. Have test data ready, a backup video if possible, and a calm sentence for emergencies: \"Bear with me for a second.\" Nobody remembers a small technical problem; everyone remembers a presenter who panicked."
+    ],
+    perguntas: [
+      "What's the worst demo or presentation you've ever seen?",
+      "Describe a feature you built using the before-and-after structure.",
+      "What makes you nervous when you present in English?",
+      "Retell the text using at least five connectors.",
+      "After 12 weeks, what has changed in your English? Be specific."
+    ]
+  },
+  roleplay: {
+    titulo: "Apresentando a demo da sprint review",
+    papel: "Linda and Steve, client stakeholders: Linda is enthusiastic, Steve is skeptical and asks difficult questions about performance and costs",
+    cenario: "I present the sprint review demo: agenda, two new features (I describe what I'm showing on the screen), the business value, and next steps. Linda and Steve interrupt with questions, including one I can't answer right now.",
+    objetivos: ["Use an agenda and connectors throughout", "Describe the screen while 'demoing' (On the left…, Now I'm going to…)", "Answer a difficult question and handle one you can't answer", "Close with a summary and next steps"],
+    chunks: ["First of all, let me go through the agenda.", "As you can see…", "As a result…", "That's a great question. Let me come back to that.", "To sum up…"]
+  },
+  vidaReal: {
+    titulo: "No aeroporto e no avião",
+    papel: "an airline check-in agent and, later, a flight attendant",
+    cenario: "I'm flying to a conference in the US. At check-in, my seat isn't the one I booked and my bag is slightly overweight. Then, during the flight, I ask the flight attendant for a few things and ask about my connection because the flight is delayed.",
+    objetivos: ["Solve the seat and baggage problems", "Ask about the connection and what to do if you miss it", "Make polite requests on the plane", "Use connectors to explain your situation"],
+    chunks: ["I booked an aisle seat, but…", "How much is the excess baggage fee?", "My connection is in two hours. What if I miss it?", "Could I have some water, please?", "Thanks for your help."]
+  },
+  smalltalk: [
+    "How do you feel about presenting in public?",
+    "What's the best presentation you've ever seen?",
+    "What have you learned in these 12 weeks?",
+    "Which skill do you want to improve next?",
+    "Where would you like to travel for a tech conference?",
+    "What are your English goals for the next three months?"
+  ],
+  escrita: {
+    tarefa: "Escreva o roteiro da sua próxima demo real (ou de uma funcionalidade que você construiu): agenda, problema, solução passo a passo, resultado e próximos passos.",
+    dicas: ["Use pelo menos 10 conectores diferentes", "Estrutura: problema → solução → resultado", "Prepare 2 respostas para perguntas difíceis"]
+  },
+  monologo: "📏 BENCHMARK FINAL DA FASE 1: explique a arquitetura do seu projeto atual e os principais desafios (3 min). Compare com as semanas 1, 4 e 8 — palavras por minuto, pausas e vocabulário.",
+  lazer: "Assista a uma keynote do Microsoft Build ou Ignite (com legenda em inglês) e observe a estrutura das demos.",
+  tempoMorto: [
+    "Assista a uma sessão do Microsoft Build/Ignite sobre Power Platform",
+    "Ouça um episódio de Business English Pod sobre apresentações",
+    "Na sua próxima reunião real, use 3 conectores de propósito"
+  ],
+  recursos: [
+    { n: "Microsoft Build Power Platform session", t: "yt", lvl: "🟡", tema: "Dev", nota: "Demos profissionais em inglês" },
+    { n: "Business English Pod presentations", t: "pod", lvl: "🟢", tema: "Trabalho", nota: "Linguagem de apresentações" },
+    { n: "Oxford Online English presentation language", t: "yt", lvl: "🟢", tema: "Trabalho", nota: "Frases para apresentar" },
+    { n: "Lisa Crosbie Power Apps demo", t: "yt", lvl: "🟢", tema: "Dev", nota: "Modelo de demo clara" },
+    { n: "TED-Ed", t: "yt", lvl: "🟢", tema: "Curiosidades", nota: "Estrutura de explicação perfeita" }
+  ]
+});

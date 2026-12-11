@@ -1,0 +1,181 @@
+(window.WEEKS = window.WEEKS || []).push({
+  n: 3, fase: "Fase 1 — Fundação",
+  tema: "Levantamento de requisitos e perguntas de esclarecimento",
+  objetivo: "Fazer boas perguntas para entender o processo de negócio, confirmar entendimento e pedir que repitam sem constrangimento.",
+  gramatica: {
+    titulo: "Perguntas diretas e indiretas",
+    explicacao: [
+      "**Pergunta direta**: auxiliar + sujeito + verbo. \"What does the sales team need?\" \"Who approves the quote?\" \"How often do you run this report?\"",
+      "**Pergunta indireta** (mais educada, ótima para clientes): começa com \"Could you tell me…\", \"Do you know…\", \"I was wondering…\" e a ordem volta a ser normal (sujeito + verbo), SEM do/does. \"Could you tell me what the sales team needs?\" — não \"what does the sales team need\".",
+      "Perguntas de sim/não indiretas usam if/whether: \"Do you know if the field is mandatory?\"",
+      "Erro típico: \"Can you explain me how it works?\" ❌ → \"Can you explain to me how it works?\" / \"Could you walk me through how it works?\" ✅"
+    ],
+    exemplos: [
+      "Who uses this report every day?",
+      "How often does the integration need to run?",
+      "Could you tell me who approves the discount?",
+      "Do you know if this field is mandatory?",
+      "I was wondering why you need a separate table for this.",
+      "Could you walk me through the current process?"
+    ],
+    exercicios: [
+      ["Direta: ___ often do you update the price list?", "how"],
+      ["Indireta: Could you tell me who ___ the quotes? (approve)", "approves"],
+      ["Indireta: Do you know ___ the field is mandatory? (se)", "if|whether"],
+      ["Corrija: \"Could you tell me what does the user need?\" → Could you tell me what the user ___?", "needs"],
+      ["Direta: ___ does the process start? (quando)", "when"],
+      ["Corrija: \"Can you explain me the process?\" → Can you explain ___ me the process?", "to"]
+    ]
+  },
+  vocab: [
+    ["to gather requirements", "levantar requisitos", "We're gathering requirements this week."],
+    ["pain point", "dor / problema principal", "What's the biggest pain point in the current process?"],
+    ["business process", "processo de negócio", "Let's map the business process first."],
+    ["workflow", "fluxo de trabalho", "Can you describe the approval workflow?"],
+    ["use case", "caso de uso", "Let's go through the main use cases."],
+    ["scenario", "cenário", "What happens in this scenario?"],
+    ["edge case", "caso extremo / exceção", "What about edge cases, like a customer with no email?"],
+    ["assumption", "premissa / suposição", "My assumption is that every account has an owner."],
+    ["constraint", "restrição", "Budget is our main constraint."],
+    ["scope", "escopo", "That's not in the current scope."],
+    ["in scope / out of scope", "dentro / fora do escopo", "Mobile access is out of scope for phase one."],
+    ["must-have", "obrigatório", "Email notifications are a must-have."],
+    ["nice-to-have", "desejável", "The dashboard is a nice-to-have."],
+    ["MVP", "produto mínimo viável", "Let's define the MVP first."],
+    ["sign-off", "aprovação formal", "We need sign-off before we start building."],
+    ["mockup / wireframe", "protótipo de tela", "I'll send a mockup of the form."],
+    ["to clarify", "esclarecer", "Could you clarify what you mean by 'urgent'?"],
+    ["to elaborate", "detalhar mais", "Could you elaborate on that?"],
+    ["to walk someone through", "explicar passo a passo", "Could you walk me through the current process?"],
+    ["security role", "perfil de segurança", "Which security role should see this field?"],
+    ["business unit", "unidade de negócio", "Each region is a separate business unit."],
+    ["permissions / access", "permissões / acesso", "Sales reps shouldn't have access to this data."],
+    ["lead", "lead / potencial cliente", "Leads come from the website form."],
+    ["opportunity", "oportunidade", "When does a lead become an opportunity?"],
+    ["account / contact", "conta / contato", "One account can have many contacts."],
+    ["case", "caso / chamado de suporte", "Customer service creates a case for every complaint."],
+    ["quote", "cotação / proposta", "The manager approves quotes above ten thousand."],
+    ["pipeline", "funil de vendas", "They want to see the sales pipeline by region."],
+    ["dashboard", "painel", "The director wants a dashboard with weekly numbers."],
+    ["report", "relatório", "How often do you run this report?"],
+    ["KPI", "indicador-chave", "Which KPIs matter most to you?"],
+    ["data entry", "digitação de dados", "Data entry takes them two hours a day."],
+    ["manual process", "processo manual", "This is a manual process right now."],
+    ["to automate", "automatizar", "We can automate the approval email."],
+    ["notification", "notificação", "Who should get a notification?"],
+    ["approval", "aprovação", "Does every discount need an approval?"],
+    ["duplicate detection", "detecção de duplicidade", "We should turn on duplicate detection for contacts."],
+    ["validation", "validação", "We need a validation for the tax ID."],
+    ["mandatory / required field", "campo obrigatório", "Is the phone number a required field?"],
+    ["optional", "opcional", "The second address is optional."],
+    ["lookup", "campo de pesquisa (lookup)", "The contract has a lookup to the account."],
+    ["choice (option set)", "campo de opções", "Status should be a choice with four options."],
+    ["calculated column", "coluna calculada", "The total can be a calculated column."],
+    ["audit history", "histórico de auditoria", "They need audit history on the price field."],
+    ["legacy system", "sistema legado", "The data comes from a legacy system."],
+    ["migration", "migração", "The migration will happen before go-live."],
+    ["to replace", "substituir", "Dynamics will replace their old spreadsheet."],
+    ["to integrate with", "integrar com", "It needs to integrate with SAP."],
+    ["real time vs batch", "tempo real vs em lote", "Does it need to be real time, or is a nightly batch OK?"],
+    ["volume", "volume", "What's the expected volume of records per day?"],
+    ["frequency", "frequência", "What's the frequency of this report?"],
+    ["Could you give me an example?", "Pode me dar um exemplo?", "Could you give me an example of a typical order?"],
+    ["What do you mean by…?", "O que você quer dizer com…?", "What do you mean by 'active customer'?"],
+    ["Who is involved in…?", "Quem participa de…?", "Who is involved in the approval?"],
+    ["What happens if…?", "O que acontece se…?", "What happens if the customer cancels?"],
+    ["How do you currently…?", "Como vocês fazem hoje…?", "How do you currently track renewals?"],
+    ["Just to confirm…", "Só para confirmar…", "Just to confirm, only managers can approve?"],
+    ["If I understood correctly…", "Se entendi bem…", "If I understood correctly, the sales rep creates the quote."],
+    ["Let me play it back to you", "Deixa eu repetir o que entendi", "Let me play it back to you to check."],
+    ["Does that make sense?", "Faz sentido?", "Does that make sense to everyone?"],
+    ["to jot down", "anotar rapidamente", "Let me jot that down."],
+    ["to follow up on", "dar seguimento a", "I'll follow up on the open questions by email."],
+    ["open question", "pergunta em aberto", "We still have three open questions."],
+    ["to make sure", "garantir", "I want to make sure I understood it right."],
+    ["requirement doc", "documento de requisitos", "I'll update the requirement doc."],
+    ["fit-gap analysis", "análise de fit-gap", "The fit-gap analysis shows two big gaps."],
+    ["gap", "lacuna (o que o sistema não faz)", "This is a gap, we'll need custom code."],
+    ["to cover", "atender / cobrir", "The standard feature covers 80% of the need."],
+    ["workaround", "solução de contorno", "Is there a workaround they'd accept?"],
+    ["bottleneck", "gargalo", "The approval step is the bottleneck."],
+    ["to streamline", "simplificar / otimizar", "We want to streamline the onboarding process."],
+    ["on the user's side", "do lado do usuário", "What changes on the user's side?"]
+  ],
+  dialogo: {
+    titulo: "Requirements meeting with a sales manager",
+    contexto: "Você está entendendo o que a gerente de vendas realmente precisa.",
+    falas: [
+      ["Paula", "So, basically, we need a dashboard. My team spends too much time on spreadsheets."],
+      ["You", "Got it. Could you walk me through how your team works today?"],
+      ["Paula", "Every Friday, each sales rep updates a spreadsheet with their opportunities."],
+      ["You", "And who uses that spreadsheet after that?"],
+      ["Paula", "I do. I send a summary to the director every Monday."],
+      ["You", "What's the biggest pain point in that process?"],
+      ["Paula", "The numbers are always out of date, and people forget to update them."],
+      ["You", "That makes sense. Just to clarify, what do you mean by 'out of date'?"],
+      ["Paula", "Well, by Monday, the deals from the weekend aren't there."],
+      ["You", "Could you tell me which numbers the director looks at first?"],
+      ["Paula", "The total value of the pipeline by region, and deals closing this month."],
+      ["You", "If I understood correctly, you need real-time pipeline data by region, without the spreadsheet."],
+      ["Paula", "Exactly."],
+      ["You", "Great. Let me jot down a couple of open questions and follow up by email."]
+    ],
+    chave: [1, 5, 7, 9, 11]
+  },
+  leitura: {
+    titulo: "The question behind the request",
+    texto: [
+      "When a client says \"we need a dashboard\", they're rarely asking for a dashboard. They're asking for a solution to a problem they haven't fully described yet. The developer's job is to find that problem.",
+      "Experienced consultants often use a simple technique: they ask \"why\" several times. Why do you need a dashboard? Because the director wants weekly numbers. Why weekly? Because the data is updated in spreadsheets on Fridays. Why spreadsheets? Because the sales reps don't use the CRM. Suddenly, the real problem is adoption, not reporting.",
+      "Another useful habit is playing back what you heard. Saying \"If I understood correctly…\" and summarising in your own words shows that you're listening, and it gives the client a chance to correct you before you build the wrong thing.",
+      "Finally, good questions are specific. \"Is it important?\" is weak. \"What happens if this approval takes more than two days?\" gives you real information about priorities, risks and edge cases."
+    ],
+    perguntas: [
+      "Have you ever built something the client didn't really need? What happened?",
+      "Try the 'five whys' with a real request from your work. Say it out loud.",
+      "Which is more difficult for you in English: asking questions or understanding the answers?",
+      "Play back the main idea of this text: 'If I understood correctly…'",
+      "What's a specific question you could ask about a dashboard request?"
+    ]
+  },
+  roleplay: {
+    titulo: "Levantamento de requisitos: \"a gente precisa de um dashboard\"",
+    papel: "Paula, a sales manager who isn't technical, talks fast and gives vague answers at first",
+    cenario: "Paula asks for 'a dashboard'. I need to discover the real business process, the pain points, who uses the data, the frequency, edge cases and what is must-have vs nice-to-have. At the end I play back what I understood and list open questions.",
+    objetivos: ["Ask at least 8 questions (mix of direct and indirect)", "Ask Paula to clarify a vague word", "Play back what you understood", "Separate must-haves from nice-to-haves"],
+    chunks: ["Could you walk me through…?", "What do you mean by…?", "Could you tell me who…?", "What happens if…?", "If I understood correctly…"]
+  },
+  vidaReal: {
+    titulo: "Check-in no hotel e pedindo informações",
+    papel: "a hotel receptionist in London",
+    cenario: "I'm checking in at a hotel in London. There's a small problem with my booking (they have the wrong dates). After that I ask about breakfast, Wi-Fi, how to get to the nearest tube station and a good place to eat nearby.",
+    objetivos: ["Solve the booking problem politely", "Use indirect questions at least 3 times", "Understand and repeat directions", "Ask for a recommendation"],
+    chunks: ["I have a reservation under the name…", "I think there's a mistake with the dates.", "Could you tell me what time breakfast is?", "How do I get to…?", "Is there a good place to eat nearby?"]
+  },
+  smalltalk: [
+    "What's the most annoying manual task in your job?",
+    "If you could automate one thing in your life, what would it be?",
+    "Do you prefer clear instructions or freedom to decide?",
+    "What's a question you wish people asked you more often?",
+    "Have you ever misunderstood something important at work?",
+    "How do you usually ask for help?"
+  ],
+  escrita: {
+    tarefa: "Escreva o e-mail de follow-up depois de uma reunião de requisitos: resumo do que entendeu, decisões, e 4 perguntas em aberto (use perguntas indiretas).",
+    dicas: ["Comece com \"Thanks for your time today. Here's a summary…\"", "Use \"Could you confirm whether…\" e \"Do you know if…\"", "Separe must-have e nice-to-have"]
+  },
+  monologo: "Explique, como se fosse para um cliente, o processo de negócio de um sistema que você já construiu: quem usa, o que faz, qual era a dor e como o sistema resolveu.",
+  lazer: "The Office (US) T1E1 — observe as perguntas indiretas e o small talk de escritório.",
+  tempoMorto: [
+    "Toda vez que for pedir algo (até em português), pense: como eu diria isso de forma indireta em inglês?",
+    "Leia 1 página do Microsoft Learn sobre security roles ou business units (en-us)",
+    "Ouça 1 episódio de The Indicator"
+  ],
+  recursos: [
+    { n: "requirements gathering interview questions business analyst", t: "yt", lvl: "🟢", tema: "Trabalho", nota: "Como analistas fazem perguntas" },
+    { n: "Business English Pod asking for clarification", t: "pod", lvl: "🟢", tema: "Trabalho", nota: "Esclarecimentos em reuniões" },
+    { n: "Microsoft Learn security roles Dataverse", t: "web", lvl: "🟡", tema: "Dev", url: "https://learn.microsoft.com/en-us/power-platform/admin/security-roles-privileges", nota: "Vocabulário técnico real" },
+    { n: "English with Lucy indirect questions", t: "yt", lvl: "🟢", tema: "Gramática", nota: "Tópico da semana" },
+    { n: "The Office US", t: "tv", lvl: "🟢", tema: "Trabalho", nota: "Série da semana" }
+  ]
+});

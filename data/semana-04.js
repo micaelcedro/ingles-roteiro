@@ -1,0 +1,181 @@
+(window.WEEKS = window.WEEKS || []).push({
+  n: 4, fase: "Fase 1 — Fundação",
+  tema: "Futebol e small talk de fim de semana",
+  objetivo: "Contar o que aconteceu num jogo ou no fim de semana, fazer small talk no início de calls e saber puxar a reunião de volta ao assunto.",
+  benchmark: true,
+  gramatica: {
+    titulo: "Past Simple vs Past Continuous (narrar)",
+    explicacao: [
+      "**Past Simple** = as ações principais da história, em sequência: \"Vini picked up the ball, beat two defenders and scored.\"",
+      "**Past Continuous** (was/were + -ing) = o cenário, a ação que estava em andamento quando outra aconteceu: \"We were losing 1-0 when the referee gave a penalty.\" \"I was watching the game when my boss called.\"",
+      "Combinações clássicas: **while** + continuous (\"While we were attacking, they scored on the counter\") e **when** + simple (\"…when the referee blew the whistle\").",
+      "Dica para contar histórias: comece com o cenário no continuous (\"It was raining and we were playing badly…\"), depois mande as ações no simple."
+    ],
+    exemplos: [
+      "We were losing until the eightieth minute.",
+      "While they were celebrating, we scored the equalizer.",
+      "I was watching the game at a bar when it started to rain.",
+      "He picked up the ball, dribbled past two players and scored.",
+      "What were you doing when the goal happened?",
+      "The referee checked VAR and disallowed the goal."
+    ],
+    exercicios: [
+      ["We ___ (play) really well when he got injured.", "were playing"],
+      ["The striker ___ (score) in the last minute.", "scored"],
+      ["While they ___ (attack), we scored on the counter.", "were attacking"],
+      ["I ___ (watch) the match when my phone rang.", "was watching"],
+      ["The referee ___ (give) him a red card.", "gave"],
+      ["What ___ you doing when Brazil scored? (was/were)", "were"]
+    ]
+  },
+  vocab: [
+    ["match / game", "partida / jogo", "Did you watch the match last night?"],
+    ["pitch", "campo", "The pitch was in terrible condition."],
+    ["kick-off", "início do jogo", "Kick-off is at 4 p.m. our time."],
+    ["half-time / full-time", "intervalo / fim de jogo", "At half-time we were losing 1-0."],
+    ["stoppage time", "acréscimos", "They scored in stoppage time."],
+    ["extra time", "prorrogação", "The final went to extra time."],
+    ["penalty shootout", "disputa de pênaltis", "We lost on a penalty shootout."],
+    ["to score", "marcar (gol)", "He scored twice in the second half."],
+    ["to concede", "sofrer (gol)", "We conceded a silly goal."],
+    ["equalizer", "gol de empate", "The equalizer came in the 90th minute."],
+    ["own goal", "gol contra", "It was an own goal by the defender."],
+    ["header", "cabeçada / gol de cabeça", "He scored with a great header."],
+    ["free kick", "falta / cobrança de falta", "What a free kick!"],
+    ["corner", "escanteio", "They scored from a corner."],
+    ["offside", "impedimento", "The goal was ruled out for offside."],
+    ["foul", "falta", "That was a clear foul."],
+    ["yellow / red card", "cartão amarelo / vermelho", "He got a red card for a terrible tackle."],
+    ["to be sent off", "ser expulso", "Our best defender was sent off."],
+    ["referee", "árbitro", "The referee had a terrible game."],
+    ["VAR", "VAR (árbitro de vídeo)", "VAR checked the penalty for five minutes."],
+    ["substitute / sub", "reserva / substituição", "The sub changed the game."],
+    ["bench", "banco de reservas", "He started on the bench."],
+    ["manager / coach", "técnico", "The manager made three changes at half-time."],
+    ["line-up", "escalação", "Have you seen the line-up for tonight?"],
+    ["formation", "esquema tático", "They played a 4-3-3 formation."],
+    ["to press", "pressionar (a saída de bola)", "They pressed really high in the first half."],
+    ["counter-attack", "contra-ataque", "They're dangerous on the counter-attack."],
+    ["possession", "posse de bola", "We had seventy percent possession and still lost."],
+    ["clean sheet", "jogo sem sofrer gols", "The goalkeeper kept a clean sheet."],
+    ["draw / tie", "empate", "It ended in a 1-1 draw."],
+    ["to beat", "vencer (alguém)", "We beat them 3-0."],
+    ["to lose to", "perder para", "We lost to a much weaker team."],
+    ["win / defeat", "vitória / derrota", "It was a painful defeat."],
+    ["fixture", "jogo marcado (calendário)", "We have a tough fixture this weekend."],
+    ["league table", "tabela do campeonato", "We're third in the league table."],
+    ["relegation", "rebaixamento", "They're fighting against relegation."],
+    ["title race", "briga pelo título", "The title race is really close this year."],
+    ["derby", "clássico", "The derby is on Sunday."],
+    ["home / away game", "jogo em casa / fora", "Away games are always harder."],
+    ["fans / supporters", "torcedores", "The fans were singing the whole game."],
+    ["transfer window", "janela de transferências", "They signed two players in the transfer window."],
+    ["on loan", "emprestado", "He's on loan from a Spanish club."],
+    ["injury / injured", "lesão / lesionado", "He's injured and will miss three weeks."],
+    ["to be ruled out", "ser descartado (do jogo)", "He's been ruled out for the rest of the season."],
+    ["top scorer", "artilheiro", "He's the league's top scorer."],
+    ["assist", "assistência", "He had two assists today."],
+    ["striker / winger", "centroavante / ponta", "Brazil has amazing wingers."],
+    ["midfielder / defender", "meio-campista / zagueiro", "Our midfielders controlled the game."],
+    ["goalkeeper / keeper", "goleiro", "The keeper made an incredible save."],
+    ["save", "defesa (do goleiro)", "What a save!"],
+    ["nil", "zero (placar)", "We won two-nil."],
+    ["How was your weekend?", "Como foi seu fim de semana?", "Hey, how was your weekend?"],
+    ["Did you catch the game?", "Você viu o jogo?", "Did you catch the game last night?"],
+    ["What a game!", "Que jogo!", "What a game! I couldn't believe the ending."],
+    ["gutted", "arrasado (britânico)", "I was gutted when we lost."],
+    ["over the moon", "radiante", "I was over the moon after the win."],
+    ["nail-biter", "jogo de roer as unhas", "The final was a real nail-biter."],
+    ["to be on fire", "estar em ótima fase", "Their striker is on fire this season."],
+    ["banter", "zoeira amigável", "There's a lot of football banter in our team chat."],
+    ["to root for", "torcer por", "Who are you rooting for in the final?"],
+    ["bandwagon fan", "torcedor modinha", "He's a bandwagon fan, he changes team every year."],
+    ["anyway", "enfim / bom", "Anyway, shall we get started?"],
+    ["Shall we get down to business?", "Vamos ao que interessa?", "Okay, shall we get down to business?"],
+    ["to have a good one", "ter um bom (dia/fim de semana)", "Have a good one!"],
+    ["Any plans for the weekend?", "Planos para o fim de semana?", "Any plans for the weekend?"],
+    ["nothing special", "nada de especial", "Nothing special, just relaxing at home."],
+    ["to take it easy", "descansar / pegar leve", "I just took it easy on Saturday."],
+    ["long weekend", "feriadão", "We have a long weekend in Brazil."],
+    ["to be into", "gostar de", "Are you into football?"],
+    ["Fair enough", "Justo / Faz sentido", "Fair enough, it's not for everyone."],
+    ["dribble", "drible / driblar", "He dribbled past three players."]
+  ],
+  dialogo: {
+    titulo: "Small talk before the meeting",
+    contexto: "Os primeiros minutos de uma call, esperando o resto do time entrar.",
+    falas: [
+      ["Tom", "Hey Lucas, how was your weekend?"],
+      ["You", "Pretty good, thanks! I watched the derby on Sunday. What a game!"],
+      ["Tom", "Oh nice, who won?"],
+      ["You", "We did, but it was a real nail-biter. We were losing 1-0 until the eightieth minute."],
+      ["You", "Then our sub came on and scored the equalizer with a header."],
+      ["Tom", "No way! And the winner?"],
+      ["You", "In stoppage time. While they were complaining to the referee, we scored on the counter-attack."],
+      ["Tom", "Ha! Classic. I was watching the Premier League, but my team lost two-nil."],
+      ["You", "Oh no, you must be gutted."],
+      ["Tom", "A little. Our keeper made two terrible mistakes."],
+      ["You", "Well, there's always next week. Any plans for the long weekend?"],
+      ["Tom", "Nothing special, just taking it easy."],
+      ["Tom", "Oh, I think everyone's here now."],
+      ["You", "Great. Shall we get down to business?"]
+    ],
+    chave: [1, 3, 6, 8, 13]
+  },
+  leitura: {
+    titulo: "Football is a data game now",
+    texto: [
+      "Twenty years ago, football decisions were mostly based on instinct. Scouts travelled around the world, watched players and wrote notes. Today, many clubs have data teams that look more like a tech company than a football department.",
+      "Clubs now track almost everything: how far each player runs, how many times they press, and the quality of every chance they create. A metric called \"expected goals\", or xG, estimates the probability that a shot becomes a goal. A team can win 1-0 but have a much lower xG than the opponent, which suggests they were lucky.",
+      "This changed the transfer market too. Some smaller clubs became famous for finding undervalued players with data, buying them cheap and selling them to big clubs for a lot of money. Brazilian players are often part of this strategy, because many of them move to Europe very young.",
+      "Of course, data doesn't play the game. Fans still love the moments that numbers can't explain: a crazy goal in stoppage time, a goalkeeper who saves three penalties, a derby that nobody expected to win."
+    ],
+    perguntas: [
+      "Do you think data makes football better or more boring?",
+      "Tell me about a game you remember when your team was lucky.",
+      "Which Brazilian player is the best example of a great transfer?",
+      "If you worked as a developer for a football club, what would you build?",
+      "Describe the last game you watched, using past simple and past continuous."
+    ]
+  },
+  roleplay: {
+    titulo: "Small talk no início da call e transição para o trabalho",
+    papel: "Tom, a friendly English colleague who loves the Premier League and always starts calls with small talk",
+    cenario: "We're waiting for others to join a call. Tom asks about my weekend and football. I tell him about a game (narrating with past simple/continuous), ask about his team, and after a few minutes I politely move the conversation to the meeting agenda.",
+    objetivos: ["Narrate a game or weekend event with at least 3 past continuous sentences", "Ask Tom 3 questions", "React naturally (No way! / Oh no! / Fair enough)", "Transition to the meeting: 'Anyway, shall we get started?'"],
+    chunks: ["How was your weekend?", "We were losing until…", "You must be gutted.", "Any plans for the weekend?", "Anyway, shall we get started?"]
+  },
+  vidaReal: {
+    titulo: "Vendo um jogo num pub com um torcedor inglês",
+    papel: "Danny, a loud but friendly Arsenal fan watching a match in a London pub",
+    cenario: "I'm in a pub in London watching a Premier League match. Danny sits next to me and starts talking about the game, the referee and Brazilian players. We discuss tactics, the best Brazilian players ever, and the difference between football in Brazil and England.",
+    objetivos: ["Comment on the game in real time (present continuous)", "Talk about a historic Brazilian game (past tenses)", "Disagree with Danny about the best player ever", "Order another round of drinks"],
+    chunks: ["That was never a penalty!", "What a save!", "Who's the best Brazilian player of all time?", "I see your point, but…", "Can I get you another one?"]
+  },
+  smalltalk: [
+    "How was your weekend?",
+    "What's the best football game you've ever watched live?",
+    "Who's the best Brazilian player of all time, in your opinion?",
+    "Do you prefer watching football at home or at a bar? Why?",
+    "What were you doing when Brazil lost 7-1 in 2014?",
+    "Any plans for next weekend?"
+  ],
+  escrita: {
+    tarefa: "Escreva uma \"match report\" (resumo de jogo) do último jogo que você viu, como um jornalista — e depois uma mensagem curta de zoeira para um colega gringo.",
+    dicas: ["Abra com o cenário no past continuous", "Ações principais no past simple, em sequência", "Use 6 palavras de futebol da lista"]
+  },
+  monologo: "📏 BENCHMARK DO MÊS 1: explique a arquitetura do seu projeto atual e os principais desafios (3 min). Compare com a gravação da semana 1.",
+  lazer: "Sunderland 'Til I Die (Netflix) ou Ted Lasso T1E2–E3.",
+  tempoMorto: [
+    "Assista um resumo de jogo (highlights) com narração em inglês",
+    "Ouça The Rest Is Football na academia/caminhada",
+    "Siga Fabrizio Romano e ESPN FC na conta só em inglês"
+  ],
+  recursos: [
+    { n: "Tifo Football explained", t: "yt", lvl: "🟢", tema: "Futebol", nota: "Táticas com narração clara" },
+    { n: "The Rest Is Football", t: "pod", lvl: "🟡", tema: "Futebol", nota: "Conversa natural de ex-jogadores" },
+    { n: "Tim Vickery Brazilian football", t: "yt", lvl: "🟡", tema: "Futebol", nota: "Futebol brasileiro em inglês" },
+    { n: "BBC Learning English small talk", t: "yt", lvl: "🟢", tema: "Geral", nota: "Expressões de small talk" },
+    { n: "Sunderland 'Til I Die", t: "tv", lvl: "🟡", tema: "Futebol", nota: "Documentário da semana" }
+  ]
+});
